@@ -186,9 +186,8 @@ function renderHud() {
 
 function layoutHud() { renderHud(); }
 
-function syncNativeSize() {
-  if (native && native.isOverlayRunning()) native.setOverlaySize(Math.round(HUD.w));
-}
+/* The native overlay is a fixed-size floating head; HUD size only applies to the web preview. */
+function syncNativeSize() {}
 
 function initHud() {
   const { box, stage } = hudEls();

@@ -25,16 +25,16 @@ python3 -m http.server 8000
 ```
 
 ## Floating over other apps (Android)
-The APK runs `OverlayService`, a foreground service that draws Pong as a window on top of every app (`TYPE_APPLICATION_OVERLAY`).
+The APK runs `OverlayService`, a foreground service that floats a compact Pong head above every app, like the Android accessibility floating button (`PongBubbleView`).
 
 Setup on the phone (once):
 1. Open Pong and turn on **Floating HUD** (dashboard switch or *Launch Floating Widget*).
 2. Android opens **Display over other apps**. Turn Pong on there, then go back and turn the switch on again.
 3. Allow notifications when asked. The notification has a **Stop** action.
 
-Overlay controls: drag Pong to move it (it snaps to the nearest side edge), drag the corner dot to resize (40–260 dp; below 96 dp it becomes Mini-Head), tap Pong to open the voice screen.
+Bubble behavior: drag to move (snaps to the nearest side edge), fades to 55% after 4 s idle, tap for a small menu (Voice, Scan, Open Pong).
 
-Not included yet: reading other apps' screens. That needs an Accessibility service, so the context chips are still demo data.
+Not included yet: reading other apps' screens (needs an Accessibility service), so the context chips are still demo data.
 
 ## Android APK
 `android/` is a WebView wrapper. CI (`.github/workflows/build-apk.yml`) copies the web files into `android/app/src/main/assets/www`, builds a debug APK on every push to this branch, and publishes it to the `apk-latest` release.

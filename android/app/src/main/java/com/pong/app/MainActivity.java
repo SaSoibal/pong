@@ -118,14 +118,5 @@ public class MainActivity extends Activity {
         public boolean isOverlayRunning() {
             return OverlayService.running;
         }
-
-        /** Sets the overlay width in dp (the web HUD slider / drag). */
-        @JavascriptInterface
-        public void setOverlaySize(int dp) {
-            Intent svc = new Intent(MainActivity.this, OverlayService.class)
-                    .setAction(OverlayService.ACTION_RESIZE)
-                    .putExtra(OverlayService.EXTRA_DP, dp);
-            startService(svc);
-        }
     }
 }
