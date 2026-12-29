@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pixo Companion</string>
+    <string name="process_text_label">Ask Pixo</string>
+    <string name="share_label">Analyze with Pixo</string>
+    <string name="tile_label">Pixo Screen Assist</string>
+    <string name="accessibility_service_label">Pixo One-Tap Screen Capture</string>
+    <string name="accessibility_service_description">Only captures the current screen when you explicitly tap the Pixo floating button, and checks the active app package name to auto-hide on blacklisted banking or password apps. Never clicks, types, or scans in the background. Sensitive data is masked on-device before any request is sent.</string>
+    <string name="overlay_notification_channel">Pixo Floating Assistant</string>
+    <string name="overlay_notification_title">Pixo Floating Button is Active</string>
+    <string name="overlay_notification_text">Tap the floating head on any screen for one-tap summary, translation, or expense extraction.</string>
+</resources>

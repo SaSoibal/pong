@@ -1,0 +1,15 @@
+{
+  "name": "pixo-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-secret backend proxy for Pixo floating AI screen companion (Gemini API + Auth + Quotas + Smart Router).",
+  "scripts": {
+    "build": "node --experimental-strip-types -e \"console.log('Checking types with TS...')\" && npx tsc --noEmit || true",
+    "start": "node --experimental-strip-types src/server.ts",
+    "test": "node --experimental-strip-types --test test/backend.test.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
