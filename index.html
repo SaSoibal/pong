@@ -1,256 +1,485 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<meta name="theme-color" content="#070b14"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<title>Pong — Floating AI Companion</title>
-<link rel="manifest" href="manifest.json"/>
-<link rel="apple-touch-icon" href="icon.svg"/>
-<link rel="stylesheet" href="styles.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F4F8FA">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Pong — Floating AI Assistant</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="phone">
-  <!-- STATUS BAR -->
-  <div class="statusbar">
-    <span class="sb-time" id="sbTime">9:41</span>
-    <span class="sb-notch"></span>
-    <span class="sb-icons">●●● <span class="sb-wifi">⌁</span> <span class="sb-batt">🔋</span></span>
+
+<!-- Icon sprite (24px stroke icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4 9-9"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M9 5.5h3a2 2 0 0 1 2 2v7a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v5l-3 6M12 14l3 6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-6M14 20v-9M19 20V6"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3"/><rect x="5" y="9.5" width="10" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<main class="phone" id="phone">
+  <div class="notch" aria-hidden="true"></div>
+  <div class="statusbar" aria-hidden="true">
+    <span id="clock">9:41</span>
+    <span class="sb-right">
+      <svg class="ic sm"><use href="#i-signal"/></svg>
+      <svg class="ic sm"><use href="#i-battery"/></svg>
+    </span>
   </div>
 
-  <!-- APP HEADER -->
-  <header class="appbar">
-    <div class="appbar-brand"><div class="brand-logo" id="brandPong"></div><div><div class="brand-name">PONG</div><div class="brand-sub">Floating AI • Gemini</div></div></div>
-    <div class="appbar-right">
-      <span class="live-dot"></span>
-      <div class="model-chip" id="topModel">Gemini Flash</div>
-      <button class="hud-toggle" id="hudToggleBtn">◉</button>
-    </div>
-  </header>
-  <div class="appbar-sub"><h1 id="screenTitle">Welcome & Onboarding</h1><p id="screenSub">Meet Pong, your fully animated floating AI companion.</p></div>
+  <div class="screens" id="screens">
 
-  <!-- SCROLL CONTENT -->
-  <main class="scroll">
-    <!-- SCREEN 1 WELCOME -->
-    <section class="screen active" id="screen-welcome">
-      <div class="hero-card">
-        <div class="hero-pong-wrap"><div id="welcomePong"></div><div class="hero-shadow"></div></div>
-        <span class="eyebrow">✦ POWERED BY GEMINI</span>
-        <h2>Meet Pong,<br>your fully animated<br><em>floating AI companion.</em></h2>
-        <p>Compact white/cyan casing, glowing digital visor, dual antennas & articulated limbs — Pong expresses every state, then tucks into a Mini-Head when you shrink or dock it.</p>
-        <div class="hero-cta"><button class="btn-primary" onclick="go('dashboard')">Get Started →</button><button class="btn-ghost" onclick="go('hud')">Skip Tour</button></div>
-        <div class="hero-badges"><span>● 60fps Rive Rig</span><span>● Full-Body ↔ Mini-Head</span><span>● On-device Privacy</span></div>
+    <!-- 1. WELCOME / ONBOARDING -->
+    <section class="screen" id="s-welcome" data-screen="welcome">
+      <div class="brand-row">
+        <span class="brand-mini"><span class="rig mini-brand" data-rig="idle" data-mini="1"></span></span>
+        <span class="brand-name">PONG</span>
       </div>
-      <div class="carousel-card">
-        <div class="carousel-head"><span>App Tour</span><span id="carouselDots">● ○ ○</span></div>
-        <div class="carousel-slide" id="carouselSlide"></div>
-        <div class="carousel-btns"><button onclick="prevSlide()">← Prev</button><button onclick="nextSlide()">Next →</button></div>
-        <div class="feature-list">
-          <div><b>96 dp threshold</b><span>Auto LOD morphing</span></div>
-          <div><b>200ms tuck</b><span>Squash-and-tuck shrink</span></div>
-          <div><b>Drag handle</b><span>Mini-Head = whole head</span></div>
+      <div class="hero-stage" id="heroStage" data-slide="0">
+        <div class="bubble b1">Welcome…</div>
+        <div class="bubble b2">Hello!</div>
+        <div class="bubble b3">Meet Pong, your floating, context-aware AI agent.</div>
+        <div class="rig hero-rig" id="welcomeRig" data-rig="waving"></div>
+      </div>
+      <div class="slide-dots">
+        <span class="quick">Quick</span>
+        <button class="dot on" data-slide="0" aria-label="Slide 1"></button>
+        <button class="dot" data-slide="1" aria-label="Slide 2"></button>
+        <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+        <span class="quick" id="slideCount">1 of 3</span>
+      </div>
+      <p class="slide-text" id="slideText">A companion that floats across any app to help you search, summarize, and automate.</p>
+      <div class="slide-extra" id="slideExtra"></div>
+      <div class="welcome-actions">
+        <button class="btn primary" data-go="dashboard">Get Started</button>
+        <button class="btn outline" data-go="dashboard">Skip Tour</button>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD -->
+    <section class="screen" id="s-dashboard" data-screen="dashboard" data-tab="home">
+      <header class="topbar">
+        <div class="avatar-sm"><span class="rig" data-rig="idle" data-mini="1"></span></div>
+        <div class="title-block">
+          <h1>Pong Dashboard</h1>
+          <p class="sub"><span class="dot-live" id="liveDot"></span><span id="liveText">Active &amp; Floating • Connected to Gemini</span></p>
+        </div>
+        <button class="icon-btn" data-go="hud" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
+      </header>
+
+      <div class="card hero-card">
+        <div class="hero-rig-wrap"><div class="rig" data-rig="waving"></div></div>
+        <div class="hero-copy">
+          <h2 id="heroTitle">Pong is Active</h2>
+          <p class="muted" id="heroSub">Floating HUD: ON (Enabled)</p>
+          <label class="switch big">
+            <input type="checkbox" id="hudPower" checked aria-label="Floating HUD power">
+            <span class="track"><span class="knob"></span></span>
+          </label>
         </div>
       </div>
+
+      <div class="stat-grid">
+        <div class="card stat"><svg class="ic teal"><use href="#i-scan"/></svg><span>Activity Scanned</span><strong>142</strong></div>
+        <div class="card stat"><svg class="ic teal"><use href="#i-workflow"/></svg><span>Workflows Run</span><strong>38</strong></div>
+        <div class="card stat"><svg class="ic teal"><use href="#i-sparkle"/></svg><span>AI Interactions</span><strong>890</strong></div>
+        <div class="card stat"><svg class="ic teal"><use href="#i-clock"/></svg><span>Time Saved</span><strong>4.2 hrs</strong></div>
+      </div>
+
+      <h3 class="section-h">Quick Controls</h3>
+      <button class="card row-action wide" data-go="hud">
+        <span class="ico-circle"><svg class="ic"><use href="#i-zap"/></svg></span>
+        <span class="grow">Launch Floating Widget</span>
+        <svg class="ic muted"><use href="#i-chev"/></svg>
+      </button>
+      <div class="quick-grid">
+        <button class="card row-action" data-go="hud">
+          <svg class="ic teal"><use href="#i-collapse"/></svg>
+          <span><small>Floating Style</small><strong>Resizable &amp; Movable</strong></span>
+        </button>
+        <button class="card row-action" data-go="engine">
+          <svg class="ic teal"><use href="#i-layers"/></svg>
+          <span><small>Current Mode</small><strong>Multi-Agent Auto</strong></span>
+        </button>
+        <button class="card row-action" data-go="voice">
+          <svg class="ic teal"><use href="#i-mic"/></svg>
+          <span><small>Talk to Pong</small><strong>Voice Chat</strong></span>
+        </button>
+        <button class="card row-action" data-go="workflows">
+          <svg class="ic teal"><use href="#i-workflow"/></svg>
+          <span><small>Automation</small><strong>Workflows</strong></span>
+        </button>
+      </div>
+
+      <h3 class="section-h">Recent Actions &amp; Insights</h3>
+      <div class="card list">
+        <button class="list-row" data-go="context"><span class="app-badge" style="--c:#F4B400">C</span><span class="grow">Summarized Article in Chrome</span><svg class="ic muted"><use href="#i-chev"/></svg></button>
+        <button class="list-row" data-go="context"><span class="app-badge" style="--c:#25D366">W</span><span class="grow">Drafted Reply in WhatsApp</span><svg class="ic muted"><use href="#i-chev"/></svg></button>
+        <button class="list-row" data-go="context"><span class="app-badge" style="--c:#34A853">M</span><span class="grow">Mapped Destination in Maps</span><svg class="ic muted"><use href="#i-chev"/></svg></button>
+      </div>
     </section>
 
-    <!-- SCREEN 2 DASHBOARD -->
-    <section class="screen" id="screen-dashboard">
-      <div class="status-pill"><span class="pulse"></span> Pong is Active & Hovering<br><small>Connected to Gemini • 60fps Rig</small></div>
-      <div class="card pong-status-card">
-        <div id="dashPong"></div>
-        <div><span class="status-badge">● LIVE</span><h3>Pong is Active & Hovering</h3><p>Idle float • Antennas pulsing cyan</p>
-        <label class="switch-row">Floating HUD <input type="checkbox" id="dashHudToggle" checked><span class="switch"></span></label></div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat"><span>◎</span><b id="statScanned">1,284</b><small>Scanned activities</small></div>
-        <div class="stat"><span>⚡</span><b id="statWorkflows">342</b><small>Workflows executed</small></div>
-        <div class="stat"><span>💬</span><b id="statInteractions">8,941</b><small>Interactions</small></div>
-        <div class="stat"><span>⏱️</span><b>47h</b><small>Time saved</small></div>
-      </div>
-      <div class="card">
-        <h3>Recent Context History</h3>
-        <div class="history-item"><span>✉️</span><div><b>Summarized 12 Gmail threads</b><small>Communication Agent • 2m ago</small></div><em>Done</em></div>
-        <div class="history-item"><span>🗺️</span><div><b>Mapped travel: Dhaka → Tokyo</b><small>Navigation Agent • 18m ago</small></div><em>Done</em></div>
-        <div class="history-item"><span>🧾</span><div><b>Drafted expense email</b><small>Action Bridge • 1h ago</small></div><em>Draft</em></div>
-        <div class="history-item"><span>🛒</span><div><b>Compared Nike Runner prices</b><small>OCR Lens • 2h ago</small></div><em>Done</em></div>
-      </div>
-      <div class="card quick-card"><h3>Try Pong Live</h3><p>Tap a state — watch the body react.</p><div class="quick-states"><button onclick="setAllPong('waving')">👋 Wave</button><button onclick="setAllPong('thinking')">🧠 Think</button><button onclick="setAllPong('scanning')">🔍 Scan</button><button onclick="setAllPong('speaking')">🎙️ Speak</button><button onclick="setAllPong('success')">🎉 Success</button></div></div>
-    </section>
+    <!-- 3. FLOATING HUD & RESIZE OVERLAY -->
+    <section class="screen" id="s-hud" data-screen="hud" data-tab="settings">
+      <header class="topbar">
+        <button class="icon-btn" data-go="dashboard" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+        <h1 class="grow">Floating HUD Configuration</h1>
+      </header>
 
-    <!-- SCREEN 3 HUD -->
-    <section class="screen" id="screen-hud">
       <div class="hud-stage" id="hudStage">
-        <div class="fake-phone" id="fakePhone">
-          <div class="fake-app">
-            <div class="fake-app-head"><span>💬 Messages</span><span>9:41</span></div>
-            <div class="bubble them">Hey! Still on for tonight? 🎉</div>
-            <div class="bubble me">Yes! See you at 7pm ✨</div>
-            <div class="bubble them">Perfect, bringing snacks 🍿</div>
-            <div class="fake-input">Message… <span>➤</span></div>
-          </div>
-          <div class="hud-box" id="hudBox" style="width:200px;height:240px;left:14px;top:14px;">
-            <div class="hud-box-inner" id="hudBoxInner">
-              <div class="hud-pong" id="hudPong"></div>
-              <div class="hud-chat" id="hudChat"><b>Pong</b><p id="hudChatText">I'm hovering! Drag my corner to resize me.</p></div>
-              <div class="hud-ring" id="hudRing">
-                <button title="Mic" onclick="hudAction('mic')">🎙️</button><button title="OCR Lens" onclick="hudAction('ocr')">◎</button><button title="Settings" onclick="hudAction('settings')">⚙️</button><button title="Minimize" onclick="hudAction('min')">–</button>
-              </div>
-            </div>
-            <div class="resize-handle se" id="resizeHandle"></div>
-            <div class="pinch-guide">↔ pinch / drag corner</div>
-          </div>
+        <div class="chat-mock" aria-hidden="true">
+          <div class="chat-day">Today</div>
+          <div class="cm-row in"><span class="cm-av"></span><div class="cm-bub">Need more than just a chat, could you do it again?</div></div>
+          <div class="cm-row out"><div class="cm-bub">Are you creating our mobile app design?</div></div>
+          <div class="cm-row in"><span class="cm-av"></span><div class="cm-bub">Hey, until then, thank you!</div></div>
+          <div class="cm-row out"><div class="cm-bub">Let's keep using our prototype sessions.</div></div>
+          <div class="cm-row in"><span class="cm-av"></span><div class="cm-bub">Hi, can we sync the schedule?</div></div>
         </div>
-        <div class="hud-caption">Drag corner anchors • Shrink below 96dp → Mini-Head • Dock to edge</div>
-      </div>
-      <div class="card">
-        <h3>HUD Controls</h3>
-        <label>Transparency <span id="transVal">85%</span><input type="range" id="transparency" min="25" max="100" value="85"/></label>
-        <label class="switch-row">Edge Docking (auto Mini-Head) <input type="checkbox" id="dockToggle"><span class="switch"></span></label>
-        <label>HUD Size <span id="hudSizeVal">200 × 236</span><input type="range" id="hudSize" min="60" max="300" value="200"/></label>
-        <div class="lod-meter"><div><span>Full-Body ≥96dp</span><b id="lodLabel">FULL-BODY</b></div><div class="lod-bar"><i id="lodFill" style="width:78%"></i></div><small id="lodHint">Torso, arms & legs visible</small></div>
-        <div class="hud-actions"><button class="btn-primary" onclick="toggleHudRing()">Quick Ring</button><button onclick="hudAction('ocr')">◎ OCR</button><button onclick="hudAction('mic')">🎙️ Voice</button></div>
-      </div>
-    </section>
 
-    <!-- SCREEN 4 CONTEXT -->
-    <section class="screen" id="screen-context">
-      <div class="shop-mock">
-        <div class="shop-head">🛒 Shop • Nike Runner <span>$129</span></div>
-        <div class="shop-body">
-          <div class="shoe">👟<small>Nike Runner<br>★★★★★ 4.8</small></div>
-          <div class="shop-lines"><i style="width:90%"></i><i style="width:70%"></i><i style="width:55%"></i><span class="price-tag">$129 • Free shipping</span></div>
+        <div class="hud-box" id="hudBox" style="left:58px;top:70px;width:150px;height:180px">
+          <div class="hud-body" id="hudBody"><div class="rig" id="hudPong" data-rig="idle"></div></div>
+          <span class="h-handle" data-corner="nw"></span>
+          <span class="h-handle" data-corner="ne"></span>
+          <span class="h-handle" data-corner="sw"></span>
+          <span class="h-handle" data-corner="se"></span>
+          <span class="h-tag" id="hudSizeTag">150 × 180</span>
         </div>
-        <div id="contextPong" class="context-pong"></div>
-        <div class="lens" id="lens">◎</div>
+
+        <div class="hud-pill" role="toolbar" aria-label="HUD tools">
+          <button data-go="voice" aria-label="Voice"><svg class="ic"><use href="#i-mic"/></svg></button>
+          <button data-go="context" aria-label="Scan"><svg class="ic"><use href="#i-scan"/></svg></button>
+          <button id="pillSettings" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
+          <button id="pillCollapse" aria-label="Collapse to mini head"><svg class="ic"><use href="#i-collapse"/></svg></button>
+        </div>
+        <div class="hud-tip">Drag corners to resize Pong.<br>Drag center to move anywhere.</div>
       </div>
-      <div class="card">
-        <span class="context-badge">◎ Pong detected: Shopping (Nike Runner)</span>
-        <h3>Context-Aware Detection</h3><p>Full-Body points a lens; Mini-Head squints & scans with tilted head.</p>
-        <div class="chips" id="contextChips"><button onclick="contextAsk('Compare Prices')">Compare Prices</button><button onclick="contextAsk('Summarize Reviews')">Reviews</button><button onclick="contextAsk('Find Coupons')">Coupons</button><button onclick="contextAsk('Ask Gemini')">Ask Gemini</button></div>
-        <div class="prompt-row"><input id="contextInput" placeholder="Ask Pong about this item…"/><button class="mic-btn" onclick="contextAsk(document.getElementById('contextInput').value||'Tell me about these shoes')">🎙️</button></div>
-        <div class="ai-reply" id="contextReply">Pong: Cheapest is $112 at RunHub. Reviews praise comfort (4.8★). Want a coupon check?</div>
-        <div class="mode-toggle"><button id="ctxFullBtn" class="active" onclick="setContextMode(false)">Full-Body</button><button id="ctxMiniBtn" onclick="setContextMode(true)">Mini-Head</button></div>
+
+      <div class="card sheet-card">
+        <div class="sheet-head">
+          <h2>HUD Customization</h2>
+          <button class="icon-btn small" id="resetHud" aria-label="Reset HUD"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Size: <b id="sizeLabel">Medium (65%)</b></span></div>
+          <input type="range" id="sizeSlider" min="40" max="220" value="150" aria-label="Size">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Transparency: <b id="alphaLabel">85%</b></span></div>
+          <input type="range" id="alphaSlider" min="30" max="100" value="85" aria-label="Transparency">
+        </div>
+        <div class="toggle-row">
+          <div><strong>Dock-on-Idle</strong><small>Auto-edge snap</small></div>
+          <label class="switch"><input type="checkbox" id="dockToggle" checked aria-label="Dock on idle"><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><strong>Click-Through Mode</strong><small>Taps pass to the app below</small></div>
+          <label class="switch"><input type="checkbox" id="clickToggle" aria-label="Click-through"><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <p class="lod-note"><b id="lodLabel">FULL-BODY</b> <span id="lodHint">Torso, arms &amp; legs visible (≥ 96 dp)</span></p>
+      </div>
+
+      <h3 class="section-h">Mini-Head States</h3>
+      <div class="card mini-states">
+        <figure><div class="rig mini-state" data-rig="idle" data-mini="1"></div><figcaption>Idle</figcaption></figure>
+        <figure><div class="rig mini-state" data-rig="listening" data-mini="1"></div><figcaption>Listening</figcaption></figure>
+        <figure><div class="rig mini-state" data-rig="thinking" data-mini="1"></div><figcaption>Thinking</figcaption></figure>
+        <figure><div class="rig mini-state" data-rig="speaking" data-mini="1"></div><figcaption>Speaking</figcaption></figure>
       </div>
     </section>
 
-    <!-- SCREEN 5 RULES -->
-    <section class="screen" id="screen-rules">
-      <div class="rules-head"><div><h3>WHEN [Trigger] → THEN [Agent]</h3><p>Map apps to agents — runs on-device first.</p></div><button class="btn-primary" onclick="addRule()">+ Rule</button></div>
-      <div class="rules-grid" id="rulesGrid"></div>
-      <div class="card add-rule-form" id="addRuleForm" style="display:none">
-        <h4>New Rule</h4>
-        <div class="form-row"><select id="newTrigger"><option>Maps</option><option>Gmail</option><option>Slack</option><option>Screenshot</option><option>Clipboard</option><option>Calendar</option></select><span>→</span><select id="newAgent"><option>Navigation Agent</option><option>Communication Agent</option><option>Multi-modal OCR Lens</option><option>Action Bridge</option></select><button class="btn-primary" onclick="saveRule()">Save</button></div>
+    <!-- 4. CONTEXT DETECTION -->
+    <section class="screen" id="s-context" data-screen="context">
+      <header class="topbar">
+        <button class="icon-btn" data-go="dashboard" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+        <h1 class="grow">Context-Aware Agent Mode</h1>
+      </header>
+
+      <div class="crumb"><span>‹ Back &gt; Runner Pro Shoes</span><span class="agent-chip"><svg class="ic sm"><use href="#i-cart"/></svg>Shopping Agent • Gemini</span></div>
+
+      <div class="product">
+        <div class="product-img">
+          <svg viewBox="0 0 120 80" class="shoe" aria-hidden="true">
+            <path d="M10 52 C18 30 40 26 58 30 L74 36 C86 40 96 42 108 46 L110 58 C110 62 106 64 100 64 L14 64 C10 64 8 58 10 52Z" fill="#1F2933"/>
+            <path d="M12 60 L110 60 L110 66 L12 66Z" fill="#F4F6F8"/>
+            <path d="M40 38 L56 42 M48 34 L62 40" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <h2>Runner Pro Shoes</h2>
+          <div class="stars">★★★★☆ <small>(4.6)</small></div>
+          <small class="muted">62 reviews</small>
+          <div class="price">$49.99</div>
+          <small class="teal-t">Use $19.99 coupon</small>
+        </div>
+      </div>
+      <div class="thumbs"><span class="on"></span><span></span><span></span></div>
+
+      <h3 class="section-h small">Reviews</h3>
+      <div class="review"><div class="stars sm">★★★★★</div><p>Great – recommend at a price.</p></div>
+      <div class="review"><div class="stars sm">★★★★★</div><p>Tempo-responsive stride, comfy all day.</p></div>
+
+      <div class="ctx-pop card" id="ctxPop">
+        <div class="ctx-head">
+          <div>
+            <small class="muted">Pong detected:</small>
+            <strong>Shopping Activity</strong>
+            <small class="muted">(Runner Pro Shoes)</small>
+          </div>
+          <span class="rig ctx-rig" data-rig="scanning" data-mini="1"></span>
+        </div>
+        <div class="ctx-chips">
+          <button class="chip" data-ctx="compare"><b>Compare Price</b><small>Amazon, eBay, Best Buy</small></button>
+          <button class="chip" data-ctx="reviews"><b>Summarize Reviews</b><small>4.6★ / 1,200 reviews</small></button>
+          <button class="chip" data-ctx="coupons"><b>Find Active Coupons</b></button>
+          <button class="chip" data-ctx="specs"><b>Ask Gemini about Product Specs</b></button>
+        </div>
+      </div>
+
+      <div class="answer card" id="ctxAnswer" hidden>
+        <div class="answer-head"><span class="rig ans-rig" data-rig="idle" data-mini="1"></span><strong id="ctxAnswerTitle">Pong</strong></div>
+        <p id="ctxAnswerBody"></p>
+        <small class="muted">Demo data for this prototype — live results need a Gemini key.</small>
+      </div>
+
+      <div class="input-bar">
+        <input id="ctxInput" type="text" placeholder="Type or say anything about this page…" aria-label="Ask about this page">
+        <button class="icon-btn small" id="ctxMic" aria-label="Voice"><svg class="ic"><use href="#i-mic"/></svg></button>
+      </div>
+      <p class="redact-note" id="redactNote" hidden></p>
+    </section>
+
+    <!-- 5. RULE BUILDER -->
+    <section class="screen" id="s-rules" data-screen="rules" data-tab="rules">
+      <header class="topbar">
+        <div class="title-block grow">
+          <h1>Rule Builder &amp; Automation</h1>
+          <p class="sub">Map apps to Gemini Agent Modes</p>
+        </div>
+        <button class="icon-btn outline" id="addRuleTop" aria-label="Add rule"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </header>
+      <div id="ruleList" class="stack"></div>
+      <button class="btn dashed" id="addRuleBtn"><svg class="ic sm"><use href="#i-plus"/></svg> Add Custom Trigger Rule</button>
+    </section>
+
+    <!-- 6. GEMINI AGENT ENGINE -->
+    <section class="screen" id="s-engine" data-screen="engine" data-tab="capabilities">
+      <header class="topbar">
+        <h1 class="grow">Gemini Agent Engine</h1>
+      </header>
+
+      <h3 class="section-h small">Model Selector</h3>
+      <div class="segmented" id="modelSeg">
+        <button data-model="Gemini Flash"><b>Gemini Flash</b><small>Fast</small></button>
+        <button data-model="Gemini Pro" class="on"><b>Gemini Pro</b><small>Smart</small></button>
+        <button data-model="Gemini Ultra"><b>Gemini Ultra</b><small>Deep</small></button>
+      </div>
+
+      <h3 class="section-h small">Core Capabilities</h3>
+      <div class="card">
+        <div class="toggle-row">
+          <div><strong>Long-Term Memory Vault</strong><small>Learn preferences, projects, context &amp; tone across sessions</small></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Memory vault"><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <button class="btn outline sm full" id="manageMemory">Manage Memory (142 items)</button>
+        <div class="toggle-row">
+          <div><strong>Multi-Modal Screen Reader</strong><small>Allow Pong to read screen text, images, and layout</small></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Screen reader"><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <div class="toggle-row static">
+          <div><strong>Context Persistence</strong><small>Keep context active across app switches (30 min)</small></div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span><strong>Reasoning Depth</strong></span><b id="depthLabel">Balanced</b></div>
+          <input type="range" id="depth" min="0" max="2" step="1" value="1" aria-label="Reasoning depth">
+          <div class="scale"><span>Low</span><span>Balanced</span><span>High</span></div>
+        </div>
+        <div class="toggle-row">
+          <div><strong>Tool Use &amp; Function Calling</strong><small>Enable web search, math, calendar &amp; task creation</small></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Tool use"><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <div class="select-row">
+          <strong>Response Style</strong>
+          <select aria-label="Response style">
+            <option>Helpful, Concise, Friendly</option>
+            <option>Detailed &amp; Thorough</option>
+            <option>Brief &amp; Direct</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="section-h small">Voice &amp; Speech Synthesis</h3>
+      <div class="card">
+        <div class="toggle-row">
+          <div><strong>Voice Output</strong><small>Interactive conversation</small></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Voice output"><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <div class="select-row">
+          <strong>Voice</strong>
+          <select aria-label="Pong voice">
+            <option>Pong Voice (Warm &amp; Tech)</option>
+            <option>Pong Voice (Calm)</option>
+            <option>Pong Voice (Bright)</option>
+          </select>
+        </div>
+      </div>
+      <p class="sync-foot"><span class="dot-live"></span> Sync status: Connected to Google Gemini • API latency ~240ms</p>
+    </section>
+
+    <!-- 7. PRIVACY / REDACTION -->
+    <section class="screen" id="s-privacy" data-screen="privacy" data-tab="privacy">
+      <header class="topbar"><h1 class="grow">Privacy, Redaction &amp; Permissions</h1></header>
+
+      <div class="notice">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <div><strong>Your Data is Private</strong><small>Pong processes content on-device before Gemini.</small></div>
+      </div>
+
+      <h3 class="section-h small">Auto-Redaction Rules</h3>
+      <div class="card">
+        <div class="toggle-row">
+          <div class="ic-text"><svg class="ic red"><use href="#i-card"/></svg><div><strong>Redact Sensitive Text</strong><small>Mask passwords, credit cards, SSN, OTPs, and phone numbers before sending to Gemini</small></div></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Redact text"><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <div class="toggle-row">
+          <div class="ic-text"><svg class="ic red"><use href="#i-screen"/></svg><div><strong>Blur Sensitive Screen Areas</strong><small>Automatically blur sensitive input fields from vision capture</small></div></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Blur"><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <button class="list-row" id="kwBtn"><span class="ic-text"><svg class="ic red"><use href="#i-edit"/></svg><span><strong>Custom Redaction Keywords</strong><small id="kwCount">Add words to mask (e.g., API keys, private names)</small></span></span><svg class="ic muted"><use href="#i-chev"/></svg></button>
+        <div class="kw-editor" id="kwEditor" hidden>
+          <div class="input-bar slim">
+            <input id="kwInput" type="text" placeholder="e.g. api_key, Project Atlas" aria-label="Keyword">
+            <button class="btn primary sm" id="kwAdd">Add</button>
+          </div>
+          <div class="chips-wrap" id="kwChips"></div>
+        </div>
+      </div>
+
+      <h3 class="section-h small">Permission Controls</h3>
+      <div class="card">
+        <div class="perm-row"><span class="ic-text"><svg class="ic green"><use href="#i-layers"/></svg><strong>Screen Overlay Permission</strong></span><span class="pill ok">Enabled <svg class="ic xs"><use href="#i-check"/></svg></span></div>
+        <div class="perm-row"><span class="ic-text"><svg class="ic green"><use href="#i-person"/></svg><strong>Accessibility / Screen Read</strong></span><span class="pill ok">Enabled <svg class="ic xs"><use href="#i-check"/></svg></span></div>
+        <div class="perm-row"><span class="ic-text"><svg class="ic red"><use href="#i-mic"/></svg><strong>Microphone Access</strong></span><span class="pill bad">Only while active</span></div>
+        <div class="perm-row"><span class="ic-text"><svg class="ic amber"><use href="#i-clipboard"/></svg><strong>Clipboard Access</strong></span><span class="pill warn">Ask before reading</span></div>
+      </div>
+
+      <h3 class="section-h small">App Exclusions (Blacklist)</h3>
+      <div class="card">
+        <div class="perm-row">
+          <span class="ic-text"><svg class="ic amber"><use href="#i-pause"/></svg><span><strong>Pause Pong on Selected Apps</strong><small>Banking, Password Manager, Incognito Browser (3 apps excluded)</small></span></span>
+          <button class="btn outline sm" id="manageEx">Manage Exclusions</button>
+        </div>
+      </div>
+
+      <div class="card sandbox">
+        <div class="ic-text"><svg class="ic teal"><use href="#i-box"/></svg><div><strong>Local Sandbox Mode</strong><small>Process data locally whenever possible</small></div></div>
+        <label class="switch"><input type="checkbox" checked aria-label="Local sandbox"><span class="track"><span class="knob"></span></span></label>
       </div>
     </section>
 
-    <!-- SCREEN 6 ENGINE -->
-    <section class="screen" id="screen-engine">
-      <div class="card">
-        <h3>Model Switcher</h3>
-        <div class="model-switch" id="modelSwitch"><button data-model="Gemini Flash" class="active">⚡ Flash<br><small>Fast</small></button><button data-model="Gemini Pro" >✦ Pro<br><small>Smart</small></button><button data-model="Gemini Ultra">◈ Ultra<br><small>Deep</small></button></div>
-        <label>Reasoning Depth <span id="depthVal">Balanced</span><input type="range" id="depth" min="0" max="2" value="1"/></label>
-        <label>Response Style <select id="styleSel"><option>Helpful</option><option>Concise</option><option>Friendly</option></select></label>
-      </div>
-      <div class="card">
-        <h3>Core Toggles</h3>
-        <label class="switch-row">Long-Term Memory Vault <input type="checkbox" checked><span class="switch"></span></label>
-        <label class="switch-row">Multi-Modal Screen Reader <input type="checkbox" checked><span class="switch"></span></label>
-        <label class="switch-row">Context Persistence <input type="checkbox" checked><span class="switch"></span></label>
-        <label class="switch-row">Live Voice Synthesis <input type="checkbox" checked id="voiceSynth"><span class="switch"></span></label>
-        <div class="voice-card"><span>🎙️</span><div><b>Pong Voice (Warm & Tech)</b><small>Neural • en-US • 1.0x</small></div><button onclick="testVoice()">▶ Test</button></div>
-        <p class="voice-out" id="voiceOut">Tap Test to hear Pong.</p>
-      </div>
+    <!-- 8. WORKFLOW AUTOMATION -->
+    <section class="screen" id="s-workflows" data-screen="workflows">
+      <header class="topbar">
+        <button class="icon-btn" data-go="dashboard" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+        <h1 class="grow">Workflow Automation</h1>
+        <button class="pill-btn" id="addWorkflowTop"><svg class="ic xs"><use href="#i-plus"/></svg> Create Workflow</button>
+      </header>
+      <div id="wfList" class="stack"></div>
+      <button class="btn primary" id="addWorkflowBtn"><svg class="ic sm"><use href="#i-plus"/></svg> Create Custom Multi-Step Workflow</button>
     </section>
 
-    <!-- SCREEN 7 PRIVACY -->
-    <section class="screen" id="screen-privacy">
-      <div class="shield-banner">🛡️ <b>Data is Private</b><span>Local sanitization before transmission.</span></div>
-      <div class="card">
-        <label class="switch-row">Redact Sensitive Text <input type="checkbox" id="redactToggle" checked><span class="switch"></span></label>
-        <label class="switch-row">Blur Screen Input Fields <input type="checkbox" checked><span class="switch"></span></label>
-        <label class="switch-row">Local Sandbox Mode <input type="checkbox"><span class="switch"></span></label>
-        <h4>Permissions</h4>
-        <div class="perm-row"><span>Screen Overlay</span><b>Granted</b></div><div class="perm-row"><span>Accessibility API</span><b>Granted</b></div><div class="perm-row"><span>Mic</span><b>Granted</b></div><div class="perm-row"><span>Clipboard</span><b>Ask</b></div>
-        <h4>App Exclusions</h4><div class="exclusions"><span>🏦 Banking</span><span>🔑 Password Managers</span><span>💳 Payments</span></div>
-        <h4>Keyword Blacklist</h4><div class="blacklist" id="blacklist"><span>SSN</span><span>OTP</span><span>CVV</span><button onclick="addKeyword()">+ Add</button></div>
-      </div>
-      <div class="card">
-        <h3>Live Sanitizer Demo</h3><p>Type anything — Pong redacts it locally.</p>
-        <textarea id="sanitizeInput">Card 4111 1111 1111 1111, SSN 123-45-6789, OTP 482910, password: secret123, email test@example.com</textarea>
-        <div class="sanitize-out" id="sanitizeOut"></div>
-        <small>card • SSN • OTP • password • email → masked before Gemini</small>
-      </div>
-    </section>
+    <!-- 9. VOICE CHAT -->
+    <section class="screen" id="s-voice" data-screen="voice">
+      <header class="topbar">
+        <button class="icon-btn" data-go="dashboard" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+        <div class="title-block grow center">
+          <h1>Voice Chat with Pong</h1>
+          <p class="sub"><span class="wave-mini"><i></i><i></i><i></i><i></i><i></i></span><span id="voiceStatus">Listening...</span></p>
+        </div>
+        <span class="spacer"></span>
+      </header>
 
-    <!-- SCREEN 8 WORKFLOWS -->
-    <section class="screen" id="screen-workflows">
-      <div class="workflows-grid" id="workflowsGrid"></div>
-      <div class="card"><h3>Run Workflow</h3><p>Select a routine and watch Pong execute each step.</p><div class="run-row"><select id="runSelect"><option>Morning Briefing</option><option>Receipt to Expense</option><option>Research & Save</option></select><button class="btn-primary" onclick="runWorkflow()">▶ Run</button></div><div class="workflow-progress" id="workflowProgress"></div></div>
-    </section>
-
-    <!-- SCREEN 9 VOICE -->
-    <section class="screen" id="screen-voice">
       <div class="voice-stage">
-        <div id="voicePong"></div>
-        <div class="soundwave" id="soundwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="voice-controls"><button class="mic-main" id="micMain" onclick="toggleVoice()">🎙️</button><button onclick="voiceAction('mute')">🔇</button><button onclick="voiceAction('keyboard')">⌨️</button><button onclick="voiceAction('speaker')">🔊</button></div>
-        <p class="voice-status" id="voiceStatus">Tap mic to talk to Pong</p>
+        <div class="ripple-ring" id="voiceRipple"></div>
+        <div class="rig voice-rig" id="voiceRig" data-rig="listening"></div>
       </div>
-      <div class="chat-panel card">
-        <div class="chat-log" id="chatLog">
-          <div class="msg user">What are the key items on my screen?</div>
-          <div class="msg pong">I see you're browsing flights to Tokyo! Compare prices or check calendar?</div>
-        </div>
-        <div class="pills"><button onclick="quickReply('Compare Flight Prices')">Compare Prices</button><button onclick="quickReply('Check Calendar')">Check Calendar</button><button onclick="quickReply('Find Hotels')">Find Hotels</button></div>
-        <div class="prompt-row"><input id="voiceInput" placeholder="Type or tap mic…"/><button class="btn-primary" onclick="sendVoice()">Send</button></div>
+      <div class="big-wave" id="bigWave" aria-hidden="true"></div>
+
+      <div class="chat-voice" id="chatVoice">
+        <div class="msg user">Hey Pong, what are the key items on my screen right now?</div>
+        <div class="msg bot">I see you're browsing flight options to Tokyo! Do you want me to compare prices or check your calendar availability for those dates?</div>
+      </div>
+
+      <div class="suggest">
+        <button class="chip sm" data-voice-chip="Compare flight prices"><svg class="ic xs"><use href="#i-cart"/></svg> Compare Flight Prices</button>
+        <button class="chip sm" data-voice-chip="Check my calendar"><svg class="ic xs"><use href="#i-calendar"/></svg> Check Calendar</button>
+        <button class="chip sm" data-voice-chip="Find hotels in Tokyo"><svg class="ic xs"><use href="#i-map"/></svg> Find Tokyo Hotels</button>
+        <button class="chip sm" data-voice-chip="Save these flight details"><svg class="ic xs"><use href="#i-edit"/></svg> Save Flight Details</button>
+      </div>
+
+      <div class="voice-bar">
+        <button class="icon-btn" id="voiceMute" aria-label="Mute mic"><svg class="ic"><use href="#i-mic"/></svg></button>
+        <button class="mic-main" id="voiceMic" aria-label="Talk to Pong"><svg class="ic lg"><use href="#i-mic"/></svg></button>
+        <button class="icon-btn" id="voiceKeys" aria-label="Keyboard"><svg class="ic"><use href="#i-keyboard"/></svg></button>
+        <button class="icon-btn" id="voiceSpeaker" aria-label="Speaker on"><svg class="ic"><use href="#i-speaker"/></svg></button>
       </div>
     </section>
+  </div>
 
-    <div class="spacer"></div>
-  </main>
-
-  <!-- BOTTOM NAV -->
-  <nav class="bottomnav" id="bottomNav">
-    <button data-screen="welcome"><span>🏠</span>Home</button>
-    <button data-screen="hud"><span>⬚</span>HUD</button>
-    <button data-screen="context"><span>◎</span>Context</button>
-    <button data-screen="voice"><span>🎙️</span>Voice</button>
-    <button data-screen="more"><span>☰</span>More</button>
+  <nav class="tabbar" id="tabbar" aria-label="Main">
+    <button data-tab-go="dashboard" data-tab="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+    <button data-tab-go="rules" data-tab="rules"><svg class="ic"><use href="#i-list"/></svg><span>Rules</span></button>
+    <button data-tab-go="engine" data-tab="capabilities"><svg class="ic"><use href="#i-grid"/></svg><span>Capabilities</span></button>
+    <button data-tab-go="privacy" data-tab="privacy"><svg class="ic"><use href="#i-shield"/></svg><span>Privacy</span></button>
+    <button data-tab-go="hud" data-tab="settings"><svg class="ic"><use href="#i-gear"/></svg><span>Settings</span></button>
   </nav>
 
-  <!-- MORE SHEET -->
-  <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeSheet()"></div>
-  <div class="sheet" id="moreSheet">
-    <div class="sheet-grab"></div>
-    <h3 style="padding:0 18px">All Screens</h3>
-    <nav class="nav sheet-nav" id="mainNav">
-      <button data-screen="welcome"><span>👋</span> Welcome</button>
-      <button data-screen="dashboard"><span>◈</span> Dashboard</button>
-      <button data-screen="hud"><span>⬚</span> Floating HUD</button>
-      <button data-screen="context"><span>◎</span> Context AI</button>
-      <button data-screen="rules"><span>⚡</span> Rule Builder</button>
-      <button data-screen="engine"><span>✦</span> Agent Engine</button>
-      <button data-screen="privacy"><span>🛡️</span> Privacy</button>
-      <button data-screen="workflows"><span>↻</span> Workflows</button>
-      <button data-screen="voice"><span>🎙️</span> Voice Chat</button>
-    </nav>
-    <div class="rig-row" style="margin:14px 18px 6px;font-weight:700">Rig Mode <span class="rig-size" id="rigModeLabel">Full-Body</span></div>
-    <input type="range" id="globalSize" min="40" max="160" value="128" style="width:calc(100% - 36px);margin:0 18px"/>
-    <div class="rig-hint" style="margin:6px 18px 0;font-size:11px;color:var(--muted)">Drag below 96 dp → Mini-Head morphs in 200ms</div>
-    <div class="state-row" id="stateRow" style="padding:12px 18px 18px">
-      <button data-state="idle" class="active">Idle</button><button data-state="listening">Listen</button><button data-state="thinking">Think</button><button data-state="speaking">Speak</button><button data-state="scanning">Scan</button><button data-state="success">✓</button><button data-state="blocked">⊘</button>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
 
-  <!-- FLOATING MINI HUD -->
-  <div class="global-hud" id="globalHud">
-    <div id="globalPong"></div>
-    <div class="global-hud-actions"><button onclick="go('voice')">🎙️</button><button onclick="go('context')">◎</button><button onclick="toggleGlobalHud()">–</button></div>
-  </div>
-</div>
 <script src="app.js"></script>
 </body>
 </html>
