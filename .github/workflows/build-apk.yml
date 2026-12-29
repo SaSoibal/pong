@@ -39,7 +39,7 @@ jobs:
       - name: Sync web app into Android assets
         run: |
           mkdir -p android/app/src/main/assets/www
-          cp index.html styles.css app.js manifest.json icon.svg android/app/src/main/assets/www/
+          cp index.html hud.html styles.css rig.js app.js hud.js manifest.json icon.svg android/app/src/main/assets/www/
 
       - name: Build debug APK
         working-directory: android
