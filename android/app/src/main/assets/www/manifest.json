@@ -1,0 +1,13 @@
+{
+  "name": "PONG — Floating AI Companion",
+  "short_name": "Pong",
+  "description": "Fully animated floating multi-agent AI assistant powered by Gemini.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
