@@ -1,5 +1,8 @@
 name: Build APK
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [arena/1ae1f111-pong]
@@ -42,3 +45,15 @@ jobs:
         with:
           name: pong-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apk-latest"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "Pong-debug.apk"
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" "Pong-debug.apk" \
+            --title "Pong APK (latest build)" \
+            --notes "Built from ${GITHUB_SHA} on branch ${GITHUB_REF_NAME}. Debug build, install via 'Install unknown apps'." \
+            --prerelease
